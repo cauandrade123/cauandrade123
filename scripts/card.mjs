@@ -16,7 +16,7 @@ const PERFIL = {
 };
 
 const TEMAS = {
-  dark: { card: "#121214", border: "#26262B", fg: "#F4F4F5", muted: "#A1A1AA", faint: "#71717A",
+  dark: { card: "#121214", border: "#26262B", fg: "#F4F4F5", muted: "#A1A1AA", faint: "#8B8B94",
     a1: "#FF5A1F", a2: "#FFB224", glow: 0.55, brilho: "#FFFFFF", brilhoOp: 0.07, halo: 0.18,
     heat: ["#1C1C20", "#3A1C0C", "#7A3210", "#E2560F"], langs: ["url(#grad)", "#FFB547", "#A1A1AA", "#52525B"] },
   light: { card: "#FCFCFC", border: "#E7E7EA", fg: "#111113", muted: "#5F5F67", faint: "#8E8E96",
@@ -157,13 +157,13 @@ function svg(tema, d) {
   const c = TEMAS[tema]; uid = 0;
   const W = 800, G = 12, P = 28, R = 14;
   const fade = (dl, inner) => `<g class="fade" style="animation-delay:${dl}s">${inner}</g>`;
-  const label = (x, y, t) => `<text class="m up" x="${x}" y="${y}" font-size="10" fill="${c.faint}">${esc(t.toUpperCase())}</text>`;
+  const label = (x, y, t) => `<text class="m up" x="${x}" y="${y}" font-size="12" fill="${c.faint}">${esc(t.toUpperCase())}</text>`;
   const caixa = (y, h) => ({ y, h, rect: `<rect x=".5" y="${y + 0.5}" width="${W - 1}" height="${h - 1}" rx="${R}"/>` });
 
-  const c1 = caixa(0, 150), c2 = caixa(c1.h + G, 112);
-  const y3 = c2.y + c2.h + G, cell = (W - 2 * P - 52 * 3) / 53, hy = y3 + P + 18;
+  const c1 = caixa(0, 150), c2 = caixa(c1.h + G, 120);
+  const y3 = c2.y + c2.h + G, cell = (W - 2 * P - 52 * 3) / 53, hy = y3 + P + 22;
   const lby = hy + 7 * (cell + 3) + 24;
-  const c3 = caixa(y3, lby - y3 + 6 + 26 + P);
+  const c3 = caixa(y3, lby - y3 + 6 + 30 + P);
   const H = Math.round(c3.y + c3.h);
 
   const defs = `<defs>
@@ -183,23 +183,23 @@ function svg(tema, d) {
   b += fade(0.1, `<rect x="0" y="0" width="${W}" height="${c1.h}" fill="url(#halo)" clip-path="url(#topo)"/><path d="M60 .5H${W - 60}" stroke="url(#fio)" stroke-width="1.2"/>`);
 
   // card 1: nome em destaque + agora/stack à direita
-  b += fade(0.12, `<text class="n" x="${P}" y="74" font-size="42" fill="${c.fg}">${esc(PERFIL.nome)}</text>`);
-  b += fade(0.2, `<circle cx="${P + 4}" cy="104" r="5" fill="url(#gradV)" filter="url(#glow)" opacity="${c.glow}"/><circle cx="${P + 4}" cy="104" r="4" fill="url(#gradV)"/><text class="m" x="${P + 16}" y="108" font-size="13" fill="${c.muted}">${esc(PERFIL.papel)}</text>`);
-  const rx = W - P - PERFIL.stack.length * 12 * 0.6;
-  b += fade(0.26, label(rx, 52, "agora") + `<text class="m" x="${rx}" y="71" font-size="12" fill="${c.fg}">${esc(PERFIL.agora)}</text>`);
-  b += fade(0.32, label(rx, 100, "stack") + `<text class="m" x="${rx}" y="119" font-size="12" fill="${c.fg}">${esc(PERFIL.stack)}</text>`);
+  b += fade(0.12, `<text class="n" x="${P}" y="72" font-size="38" fill="${c.fg}">${esc(PERFIL.nome)}</text>`);
+  b += fade(0.2, `<circle cx="${P + 4}" cy="105" r="5" fill="url(#gradV)" filter="url(#glow)" opacity="${c.glow}"/><circle cx="${P + 4}" cy="105" r="4" fill="url(#gradV)"/><text class="m" x="${P + 16}" y="110" font-size="15" fill="${c.muted}">${esc(PERFIL.papel)}</text>`);
+  const rx = W - P - PERFIL.stack.length * 13.5 * 0.6;
+  b += fade(0.26, label(rx, 50, "agora") + `<text class="m" x="${rx}" y="71" font-size="13.5" fill="${c.fg}">${esc(PERFIL.agora)}</text>`);
+  b += fade(0.32, label(rx, 99, "stack") + `<text class="m" x="${rx}" y="120" font-size="13.5" fill="${c.fg}">${esc(PERFIL.stack)}</text>`);
 
   // card 2: 4 números lado a lado
   const colW = (W - 2 * P) / 4;
   [["commits", "commits"], ["prs", "prs mergeados"], ["repos", "repositórios"], ["stars", "stars"]].forEach(([k, l], i) => {
-    const x = P + i * colW, y = c2.y + 58;
+    const x = P + i * colW, y = c2.y + 60;
     if (i) b += fade(0.3, `<line x1="${x - 18}" y1="${c2.y + 26}" x2="${x - 18}" y2="${c2.y + c2.h - 26}" stroke="${c.border}"/>`);
-    b += odometro(c, d[k], x, y, 30, 0.35 + i * 0.1);
-    b += fade((0.35 + i * 0.1).toFixed(2), label(x, y + 24, l));
+    b += odometro(c, d[k], x, y, 34, 0.35 + i * 0.1);
+    b += fade((0.35 + i * 0.1).toFixed(2), label(x, y + 26, l));
   });
 
   // card 3: mapa acendendo + linguagens
-  b += fade(0.4, `<text class="m" x="${P}" y="${y3 + P + 4}" font-size="11.5" fill="${c.muted}">último ano</text><text class="m" x="${W - P}" y="${y3 + P + 4}" text-anchor="end" font-size="11.5" fill="${c.muted}">${fmt(d.contribAno)} contribuições · ${esc(PERFIL.rodape)}</text>`);
+  b += fade(0.4, `<text class="m" x="${P}" y="${y3 + P + 6}" font-size="13" fill="${c.muted}">último ano</text><text class="m" x="${W - P}" y="${y3 + P + 6}" text-anchor="end" font-size="13" fill="${c.muted}">${fmt(d.contribAno)} contribuições · ${esc(PERFIL.rodape)}</text>`);
   const lv = niveis(d.cal);
   d.cal.slice(-53).forEach((sem, w) => {
     let col = "";
@@ -222,8 +222,8 @@ function svg(tema, d) {
   let lx = P;
   d.langs.forEach((l, i) => {
     const t = `${l.name} ${l.pct}%`;
-    barra += `<circle cx="${lx + 4}" cy="${lby + 22}" r="4" fill="${c.langs[i]}"/><text class="m" x="${lx + 14}" y="${lby + 26}" font-size="11.5" fill="${c.muted}">${esc(t)}</text>`;
-    lx += 14 + t.length * 6.9 + 22;
+    barra += `<circle cx="${lx + 5}" cy="${lby + 24}" r="4.5" fill="${c.langs[i]}"/><text class="m" x="${lx + 16}" y="${lby + 29}" font-size="13" fill="${c.muted}">${esc(t)}</text>`;
+    lx += 16 + t.length * 7.8 + 26;
   });
   b += fade(1.3, barra);
 
