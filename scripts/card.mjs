@@ -9,7 +9,7 @@ import { readFile, writeFile } from "node:fs/promises";
 const PERFIL = {
   nome: "cauã andrade condé",
   papel: "backend dev · são paulo",
-  agora: "typescript · aws · dp-900",
+  agora: "typescript · aws · Microsoft Certified AI-900",
   stack: "node · python · postgres · docker · aws",
   rodape: "a maioria compila",
   ignorarLinguagens: [], // ex.: ["HTML", "CSS"]
@@ -185,9 +185,9 @@ function svg(tema, d) {
   // card 1: nome em destaque + agora/stack à direita
   b += fade(0.12, `<text class="n" x="${P}" y="72" font-size="38" fill="${c.fg}">${esc(PERFIL.nome)}</text>`);
   b += fade(0.2, `<circle cx="${P + 4}" cy="105" r="5" fill="url(#gradV)" filter="url(#glow)" opacity="${c.glow}"/><circle cx="${P + 4}" cy="105" r="4" fill="url(#gradV)"/><text class="m" x="${P + 16}" y="110" font-size="15" fill="${c.muted}">${esc(PERFIL.papel)}</text>`);
-  const rx = W - P - PERFIL.stack.length * 13.5 * 0.6;
-  b += fade(0.26, label(rx, 50, "agora") + `<text class="m" x="${rx}" y="71" font-size="13.5" fill="${c.fg}">${esc(PERFIL.agora)}</text>`);
-  b += fade(0.32, label(rx, 99, "stack") + `<text class="m" x="${rx}" y="120" font-size="13.5" fill="${c.fg}">${esc(PERFIL.stack)}</text>`);
+  const rx = W - P - Math.max(PERFIL.stack.length, PERFIL.agora.length) * 12.5 * 0.6;
+  b += fade(0.26, label(rx, 50, "agora") + `<text class="m" x="${rx}" y="71" font-size="12.5" fill="${c.fg}">${esc(PERFIL.agora)}</text>`);
+  b += fade(0.32, label(rx, 99, "stack") + `<text class="m" x="${rx}" y="120" font-size="12.5" fill="${c.fg}">${esc(PERFIL.stack)}</text>`);
 
   // card 2: 4 números lado a lado
   const colW = (W - 2 * P) / 4;
