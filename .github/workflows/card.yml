@@ -11,24 +11,32 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: card
+  cancel-in-progress: false
+
 jobs:
   gerar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Instala as fontes
-        run: npm install --no-save --no-package-lock @fontsource/bricolage-grotesque@5.3.0 @fontsource/jetbrains-mono@5.3.0
-      - name: Busca stats e gera os SVGs
+      - name: Instala fontes e dependências
+        run: npm install --no-save --no-package-lock @fontsource/bricolage-grotesque@5.3.0 @fontsource/jetbrains-mono@5.3.0 fontkit@3.0.0
+      - name: Busca stats e gera o card
         run: node scripts/card.mjs
         env:
           GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+      - name: Gera botões e faixa de stack
+        run: node scripts/extras.mjs
       - name: Commita se mudou
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/card-dark.svg assets/card-light.svg assets/stats.json
+          git add assets/card-dark.svg assets/card-light.svg assets/stats.json assets/btn-*.svg assets/stack-*.svg
           git diff --cached --quiet || git commit -m "card: atualiza stats"
           git push
